@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidraçaria e Serralheria Gabriel Jesus – Duque de Caxias</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:    #1a6fbf;
+  --blue-dk: #0f4e8a;
+  --blue-lt: #e8f2fb;
+  --accent:  #f0a500;
+  --white:   #ffffff;
+  --gray-lt: #f5f7fa;
+  --gray:    #6b7280;
+  --dark:    #1a202c;
+  --radius:  8px;
+  --shadow:  0 4px 24px rgba(0,0,0,0.10);
+  --font-h:  'Nunito', sans-serif;
+  --font-b:  'Lato', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-b); color: var(--dark); background: var(--white); overflow-x: hidden; }
+
+/* ─── TOPBAR ─── */
+.topbar {
+  background: var(--blue-dk); color: #fff;
+  display: flex; justify-content: center; gap: 2.5rem;
+  padding: .5rem 1.5rem; font-size: .82rem;
+  flex-wrap: wrap;
+}
+.topbar a { color: #fff; text-decoration: none; display: flex; align-items: center; gap: .4rem; }
+.topbar a:hover { color: var(--accent); }
+.topbar svg { flex-shrink: 0; }
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--white);
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 5vw;
+}
+.logo { display: flex; align-items: center; gap: .9rem; text-decoration: none; }
+.logo-icon {
+  width: 46px; height: 46px;
+  background: var(--blue); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-text { font-family: var(--font-h); line-height: 1.2; }
+.logo-text strong { display: block; font-size: 1.05rem; color: var(--blue-dk); font-weight: 800; }
+.logo-text span { font-size: .75rem; color: var(--gray); font-weight: 400; }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links a {
+  display: block; padding: .6rem 1.1rem;
+  font-family: var(--font-h); font-size: .88rem; font-weight: 600;
+  color: var(--dark); text-decoration: none; border-radius: var(--radius);
+  transition: background .18s, color .18s;
+}
+.nav-links a:hover { background: var(--blue-lt); color: var(--blue); }
+.nav-btn {
+  background: var(--accent); color: var(--dark);
+  font-family: var(--font-h); font-weight: 800; font-size: .88rem;
+  padding: .65rem 1.5rem; border-radius: var(--radius);
+  text-decoration: none; display: flex; align-items: center; gap: .45rem;
+  transition: background .2s, transform .15s; box-shadow: 0 2px 8px rgba(240,165,0,.3);
+}
+.nav-btn:hover { background: #d99200; transform: translateY(-1px); }
+.hamburger { display: none; background: none; border: none; cursor: pointer; padding: .4rem; }
+
+/* ─── HERO ─── */
+#hero {
+  position: relative; overflow: hidden;
+  min-height: 88vh; display: flex; align-items: center;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80') center/cover no-repeat;
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(10,40,80,.88) 45%, rgba(10,40,80,.35) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 6rem 5vw 4rem; max-width: 640px;
+  animation: fadeUp .8s ease both;
+}
+@keyframes fadeUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: none; } }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+  color: #fff; border-radius: 50px; padding: .35rem 1rem;
+  font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; margin-bottom: 1.4rem; backdrop-filter: blur(6px);
+}
+.hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.hero-content h1 {
+  font-family: var(--font-h); font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.6rem); color: #fff;
+  line-height: 1.15; margin-bottom: 1rem;
+}
+.hero-content h1 em { font-style: normal; color: var(--accent); }
+.hero-content p {
+  color: rgba(255,255,255,.8); font-size: 1.05rem;
+  line-height: 1.75; margin-bottom: 2rem; font-weight: 300;
+}
+.hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; }
+.btn-wpp {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: #25d366; color: #fff; border-radius: var(--radius);
+  padding: .85rem 1.8rem; font-family: var(--font-h); font-weight: 700;
+  font-size: .95rem; text-decoration: none;
+  box-shadow: 0 4px 16px rgba(37,211,102,.4);
+  transition: background .2s, transform .15s;
+}
+.btn-wpp:hover { background: #1ebe5d; transform: translateY(-2px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 2px solid rgba(255,255,255,.5); color: #fff; border-radius: var(--radius);
+  padding: .85rem 1.8rem; font-family: var(--font-h); font-weight: 700;
+  font-size: .95rem; text-decoration: none; transition: all .2s;
+}
+.btn-outline:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+
+/* hero cards row */
+.hero-cards {
+  position: absolute; bottom: 0; left: 5vw; right: 5vw;
+  display: flex; gap: 1px; z-index: 2;
+}
+.hero-card {
+  flex: 1; background: rgba(255,255,255,.95); backdrop-filter: blur(10px);
+  padding: 1.2rem 1.4rem; text-align: center;
+  border-top: 3px solid var(--blue);
+  transition: background .2s;
+}
+.hero-card:hover { background: var(--white); }
+.hero-card-num {
+  font-family: var(--font-h); font-size: 1.8rem; font-weight: 800;
+  color: var(--blue); line-height: 1;
+}
+.hero-card-label { font-size: .78rem; color: var(--gray); margin-top: .2rem; font-weight: 400; }
+
+/* ─── SECTION LAYOUT ─── */
+.section-wrap { padding: 5rem 5vw; }
+.section-wrap.gray { background: var(--gray-lt); }
+.section-head { text-align: center; margin-bottom: 3.5rem; }
+.section-head .tag {
+  display: inline-block; background: var(--blue-lt); color: var(--blue);
+  border-radius: 50px; padding: .3rem .95rem;
+  font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; margin-bottom: .9rem;
+}
+.section-head h2 {
+  font-family: var(--font-h); font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 800; color: var(--dark); margin-bottom: .6rem;
+}
+.section-head p { color: var(--gray); font-size: 1rem; max-width: 52ch; margin: 0 auto; line-height: 1.7; }
+.divider { width: 48px; height: 4px; background: var(--accent); border-radius: 2px; margin: .9rem auto 0; }
+
+/* ─── SERVICES ─── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.svc-card {
+  background: var(--white); border-radius: 12px;
+  box-shadow: var(--shadow); overflow: hidden;
+  transition: transform .25s, box-shadow .25s;
+}
+.svc-card:hover { transform: translateY(-6px); box-shadow: 0 10px 36px rgba(0,0,0,.14); }
+.svc-card-img { height: 200px; overflow: hidden; }
+.svc-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.svc-card:hover .svc-card-img img { transform: scale(1.06); }
+.svc-card-body { padding: 1.5rem; }
+.svc-card-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--blue-lt); display: flex; align-items: center;
+  justify-content: center; margin-bottom: 1rem;
+}
+.svc-card-icon svg { color: var(--blue); }
+.svc-card-body h3 {
+  font-family: var(--font-h); font-weight: 800; font-size: 1.05rem;
+  color: var(--dark); margin-bottom: .6rem;
+}
+.svc-card-body p { font-size: .88rem; color: var(--gray); line-height: 1.7; margin-bottom: 1rem; }
+.svc-list { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+.svc-list li { font-size: .85rem; color: var(--dark); display: flex; align-items: center; gap: .6rem; }
+.svc-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+
+/* ─── ABOUT / SPLIT ─── */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+}
+.about-img { position: relative; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+.about-img img { width: 100%; height: 460px; object-fit: cover; display: block; }
+.about-badge {
+  position: absolute; bottom: 1.5rem; left: 1.5rem;
+  background: var(--blue); color: #fff; border-radius: 12px;
+  padding: 1.2rem 1.5rem; text-align: center;
+}
+.about-badge-num { font-family: var(--font-h); font-size: 2.2rem; font-weight: 800; line-height: 1; }
+.about-badge-text { font-size: .75rem; margin-top: .2rem; opacity: .85; }
+.about-text h2 {
+  font-family: var(--font-h); font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 800; margin-bottom: 1rem; color: var(--dark);
+}
+.about-text p { color: var(--gray); line-height: 1.8; margin-bottom: 1.2rem; font-size: .95rem; }
+.about-bullets { list-style: none; display: flex; flex-direction: column; gap: .7rem; margin-bottom: 2rem; }
+.about-bullets li {
+  display: flex; align-items: center; gap: .8rem;
+  font-size: .92rem; font-weight: 600; color: var(--dark);
+}
+.bullet-dot {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--blue-lt);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.bullet-dot svg { color: var(--blue); }
+
+/* ─── GALLERY ─── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 12px;
+}
+.gal-item { border-radius: var(--radius); overflow: hidden; position: relative; cursor: pointer; }
+.gal-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.gal-item:hover img { transform: scale(1.07); }
+.gal-item.tall { grid-row: span 2; }
+.gal-item.tall img { height: 100%; min-height: 420px; }
+.gal-item:not(.tall) img { height: 200px; }
+.gal-overlay {
+  position: absolute; inset: 0; background: rgba(26,111,191,.7);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .3s;
+}
+.gal-item:hover .gal-overlay { opacity: 1; }
+.gal-overlay span {
+  color: #fff; font-family: var(--font-h); font-weight: 700; font-size: .85rem;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+
+/* ─── BRANDS ─── */
+.brands-strip {
+  background: var(--blue-dk); padding: 1.8rem 5vw;
+  display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; justify-content: center;
+}
+.brands-label {
+  color: rgba(255,255,255,.6); font-size: .78rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em; white-space: nowrap;
+}
+.brand-pill {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: #fff; border-radius: 50px; padding: .45rem 1.2rem;
+  font-family: var(--font-h); font-weight: 700; font-size: .88rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.brand-pill svg { color: var(--accent); }
+
+/* ─── CTA BANNER ─── */
+.cta-banner {
+  background: linear-gradient(135deg, var(--blue-dk) 0%, var(--blue) 100%);
+  padding: 4rem 5vw; text-align: center; position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.cta-banner h2 {
+  font-family: var(--font-h); font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+  font-weight: 800; color: #fff; margin-bottom: .8rem; position: relative;
+}
+.cta-banner p { color: rgba(255,255,255,.8); font-size: 1rem; margin-bottom: 2rem; position: relative; }
+.cta-banner .hero-actions { justify-content: center; }
+
+/* ─── CONTACT ─── */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.3fr;
+  gap: 3rem; align-items: start;
+}
+.contact-info-box h3 {
+  font-family: var(--font-h); font-size: 1.4rem; font-weight: 800;
+  color: var(--dark); margin-bottom: 1.5rem;
+}
+.contact-item {
+  display: flex; gap: 1rem; align-items: flex-start;
+  margin-bottom: 1.4rem;
+}
+.contact-ico {
+  width: 46px; height: 46px; border-radius: 12px;
+  background: var(--blue-lt); display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0;
+}
+.contact-ico svg { color: var(--blue); }
+.contact-item-label { font-size: .75rem; color: var(--gray); text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
+.contact-item-val { font-size: .95rem; font-weight: 600; color: var(--dark); margin-top: .15rem; line-height: 1.5; }
+
+/* form */
+.form-card {
+  background: var(--white); border-radius: 16px;
+  box-shadow: var(--shadow); padding: 2.2rem;
+}
+.form-card h3 {
+  font-family: var(--font-h); font-size: 1.2rem; font-weight: 800;
+  color: var(--dark); margin-bottom: 1.5rem;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1rem; }
+.form-group label { font-size: .78rem; font-weight: 700; color: var(--dark); letter-spacing: .04em; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  border: 1.5px solid #e2e8f0; border-radius: var(--radius);
+  padding: .75rem 1rem; font-size: .92rem; font-family: var(--font-b);
+  color: var(--dark); background: var(--white); outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  resize: vertical;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(26,111,191,.12);
+}
+.form-submit {
+  width: 100%; padding: .95rem; border: none; cursor: pointer;
+  border-radius: var(--radius); background: var(--blue); color: #fff;
+  font-family: var(--font-h); font-weight: 800; font-size: 1rem;
+  transition: background .2s, transform .15s;
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+}
+.form-submit:hover { background: var(--blue-dk); transform: translateY(-1px); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--dark); color: rgba(255,255,255,.7);
+  padding: 3rem 5vw 1.5rem;
+}
+.footer-top {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 2.5rem;
+}
+.footer-brand .logo-text strong { color: #fff; }
+.footer-brand .logo-text span { color: rgba(255,255,255,.5); }
+.footer-brand p { font-size: .88rem; line-height: 1.7; margin-top: 1rem; color: rgba(255,255,255,.5); }
+.footer-col h4 {
+  font-family: var(--font-h); font-weight: 800; color: #fff;
+  font-size: .9rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: .06em;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+.footer-col a { color: rgba(255,255,255,.5); text-decoration: none; font-size: .88rem; transition: color .2s; }
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.1); padding-top: 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .8rem; flex-wrap: wrap; gap: .5rem;
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: block; }
+  .hero-cards { position: static; flex-wrap: wrap; background: var(--white); padding: 0 1rem; }
+  .hero-card { flex: 1 1 calc(50% - 1px); min-width: 120px; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .about-img img { height: 300px; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gal-item.tall { grid-row: auto; }
+  .gal-item.tall img, .gal-item:not(.tall) img { height: 180px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  #hero { min-height: 70vh; }
+  .hero-content h1 { font-size: 2rem; }
+  .topbar { font-size: .75rem; gap: 1rem; }
+}
+@media(max-width: 540px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .hero-cards { display: none; }
+}
+
+/* scroll fade */
+.fade-in { opacity:0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.fade-in.visible { opacity:1; transform: none; }
+.fade-delay-1 { transition-delay: .1s; }
+.fade-delay-2 { transition-delay: .2s; }
+.fade-delay-3 { transition-delay: .3s; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="tel:+5521990856540">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.47h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.1a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+    (21) 99085-6540
+  </a>
+  <a href="https://wa.me/5521990856540" target="_blank">
+    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+  <a href="#">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Duque de Caxias, RJ
+  </a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="1"/><path d="M8 3v18M16 3v18M2 9h20M2 15h20"/></svg>
+    </div>
+    <div class="logo-text">
+      <strong>Gabriel Jesus</strong>
+      <span>Vidraçaria & Serralheria</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5521990856540" target="_blank" class="nav-btn">
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    Orçamento Grátis
+  </a>
+  <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> Duque de Caxias, RJ</div>
+    <h1>Vidros e Alumínio<br>com <em>Qualidade</em><br>e Garantia</h1>
+    <p>Especialistas em janelas, portas, portões, box de banheiro, guardacorpos e vidros temperados. Orçamento gratuito e sem compromisso!</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5521990856540" target="_blank" class="btn-wpp">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a href="#servicos" class="btn-outline">Ver Serviços</a>
+    </div>
+  </div>
+  <!-- Stats cards -->
+  <div class="hero-cards">
+    <div class="hero-card">
+      <div class="hero-card-num">10+</div>
+      <div class="hero-card-label">Anos de Experiência</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-num">500+</div>
+      <div class="hero-card-label">Obras Realizadas</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-num">100%</div>
+      <div class="hero-card-label">Garantia no Serviço</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-num">2</div>
+      <div class="hero-card-label">Linhas Premium</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicos" class="section-wrap gray">
+  <div class="section-head fade-in">
+    <div class="tag">Nossos Serviços</div>
+    <h2>O que Fazemos por Você</h2>
+    <p>Trabalhamos com alumínio e vidros temperados, oferecendo soluções sob medida com acabamento de alto padrão.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card fade-in">
+      <div class="svc-card-img">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80" alt="Janelas e Portas de Alumínio" loading="lazy">
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="1"/><path d="M8 3v18M16 3v18M2 12h20"/></svg>
+        </div>
+        <h3>Alumínio – Janelas & Portas</h3>
+        <p>Fabricação e instalação de esquadrias de alumínio com perfeito acabamento e vedação.</p>
+        <ul class="svc-list">
+          <li>Janelas</li>
+          <li>Portas</li>
+          <li>Corrimões</li>
+          <li>Fechamento de Áreas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc-card fade-in fade-delay-1">
+      <div class="svc-card-img">
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80" alt="Box de Banheiro e Vidros Temperados" loading="lazy">
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 12h16M12 4v16"/></svg>
+        </div>
+        <h3>Box & Vidros Temperados</h3>
+        <p>Box de banheiro, janelas de Blindex e vidros de alta resistência com design moderno.</p>
+        <ul class="svc-list">
+          <li>Box de Banheiro</li>
+          <li>Janelas de Blindex</li>
+          <li>Vidros Temperados</li>
+          <li>Telhados de Vidro</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc-card fade-in fade-delay-2">
+      <div class="svc-card-img">
+        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80" alt="Guardacorpos e Portões" loading="lazy">
+      </div>
+      <div class="svc-card-body">
+        <div class="svc-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        </div>
+        <h3>Guardacorpos & Portões</h3>
+        <p>Portões de garagem, guardacorpos e grades com alumínio de alta durabilidade e beleza.</p>
+        <ul class="svc-list">
+          <li>Portões de Garagem</li>
+          <li>Guardacorpos</li>
+          <li>Pinturas Eletrostáticas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands-strip">
+  <span class="brands-label">Trabalhamos com:</span>
+  <div class="brand-pill">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    Alumínio Gold
+  </div>
+  <div class="brand-pill">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    Alumínio Suprema
+  </div>
+  <div class="brand-pill">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    Vidros Temperados
+  </div>
+  <div class="brand-pill">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    Pinturas Eletrostáticas
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="sobre" class="section-wrap">
+  <div class="about-grid">
+    <div class="about-img fade-in">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80" alt="Equipe trabalhando" loading="lazy">
+      <div class="about-badge">
+        <div class="about-badge-num">10+</div>
+        <div class="about-badge-text">Anos no mercado</div>
+      </div>
+    </div>
+    <div class="about-text fade-in fade-delay-1">
+      <div class="section-head" style="text-align:left;margin-bottom:1.5rem;">
+        <div class="tag">Sobre Nós</div>
+        <div class="divider" style="margin:0.8rem 0 0"></div>
+      </div>
+      <h2>Compromisso com a<br>Qualidade em Cada Obra</h2>
+      <p>A Vidraçaria e Serralheria Gabriel Jesus atua há mais de 10 anos em Duque de Caxias e região, oferecendo serviços de instalação e manutenção de esquadrias de alumínio e vidros temperados.</p>
+      <p>Nossa equipe especializada garante pontualidade, acabamento impecável e total satisfação em cada projeto, seja residencial ou comercial.</p>
+      <ul class="about-bullets">
+        <li>
+          <div class="bullet-dot"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          Entrega rápida e no prazo combinado
+        </li>
+        <li>
+          <div class="bullet-dot"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          Materiais de primeira linha com garantia
+        </li>
+        <li>
+          <div class="bullet-dot"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          Projetos 100% personalizados
+        </li>
+        <li>
+          <div class="bullet-dot"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          Atendimento em Duque de Caxias e RJ
+        </li>
+      </ul>
+      <a href="https://wa.me/5521990856540" target="_blank" class="btn-wpp" style="display:inline-flex;">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        Solicitar Orçamento
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galeria" class="section-wrap gray">
+  <div class="section-head fade-in">
+    <div class="tag">Nossos Projetos</div>
+    <h2>Galeria de Obras</h2>
+    <p>Confira alguns dos nossos trabalhos realizados em residências e comércios da região.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gal-item tall fade-in">
+      <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80" alt="Fachada de vidro" loading="lazy">
+      <div class="gal-overlay"><span>Fachada de Vidro</span></div>
+    </div>
+    <div class="gal-item fade-in fade-delay-1">
+      <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80" alt="Box de banheiro" loading="lazy">
+      <div class="gal-overlay"><span>Box de Banheiro</span></div>
+    </div>
+    <div class="gal-item fade-in fade-delay-2">
+      <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80" alt="Janelas de alumínio" loading="lazy">
+      <div class="gal-overlay"><span>Janelas de Alumínio</span></div>
+    </div>
+    <div class="gal-item fade-in fade-delay-1">
+      <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80" alt="Guardacorpos de vidro" loading="lazy">
+      <div class="gal-overlay"><span>Guardacorpos</span></div>
+    </div>
+    <div class="gal-item fade-in fade-delay-2">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Portão de alumínio" loading="lazy">
+      <div class="gal-overlay"><span>Portão</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Solicite um Orçamento Gratuito!</h2>
+  <p>Atendemos em Duque de Caxias, Campos dos Elísios e toda região do Rio de Janeiro.</p>
+  <div class="hero-actions">
+    <a href="https://wa.me/5521990856540" target="_blank" class="btn-wpp">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      Chamar no WhatsApp
+    </a>
+    <a href="tel:+5521990856540" class="btn-outline">Ligar Agora</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contato" class="section-wrap">
+  <div class="section-head fade-in">
+    <div class="tag">Contato</div>
+    <h2>Entre em Contato</h2>
+    <p>Preencha o formulário ou entre em contato diretamente pelo WhatsApp.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info-box fade-in">
+      <h3>Informações de Contato</h3>
+      <div class="contact-item">
+        <div class="contact-ico">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.47h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.1a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Telefone / WhatsApp</div>
+          <div class="contact-item-val">(21) 99085-6540<br><small style="color:var(--gray);font-weight:400">Marcílio</small></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Endereço</div>
+          <div class="contact-item-val">Duque de Caxias — Campos dos Elísios<br>Quadra 91, Lote 5, Rio de Janeiro</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Horário de Atendimento</div>
+          <div class="contact-item-val">Seg – Sex: 8h às 18h<br>Sáb: 8h às 13h</div>
+        </div>
+      </div>
+    </div>
+    <div class="form-card fade-in fade-delay-1">
+      <h3>Solicite seu Orçamento</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome *</label>
+          <input type="text" id="f-nome" placeholder="Seu nome completo">
+        </div>
+        <div class="form-group">
+          <label>Telefone *</label>
+          <input type="tel" id="f-tel" placeholder="(21) 00000-0000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Serviço de Interesse</label>
+        <select id="f-serv">
+          <option value="" disabled selected>Selecione um serviço…</option>
+          <option>Janelas de Alumínio</option>
+          <option>Portas de Alumínio</option>
+          <option>Portão de Garagem</option>
+          <option>Fechamento de Área</option>
+          <option>Corrimão</option>
+          <option>Box de Banheiro</option>
+          <option>Guardacorpos</option>
+          <option>Janelas de Blindex</option>
+          <option>Vidros Temperados</option>
+          <option>Telhado de Vidro</option>
+          <option>Pinturas Eletrostáticas</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem</label>
+        <textarea id="f-msg" rows="4" placeholder="Descreva o seu projeto, medidas ou dúvidas…"></textarea>
+      </div>
+      <button class="form-submit" onclick="enviarWpp()">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        Enviar pelo WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo" style="pointer-events:none">
+        <div class="logo-icon">
+          <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="1"/><path d="M8 3v18M16 3v18M2 9h20M2 15h20"/></svg>
+        </div>
+        <div class="logo-text footer-brand">
+          <strong>Gabriel Jesus</strong>
+          <span>Vidraçaria & Serralheria</span>
+        </div>
+      </div>
+      <p>Especialistas em alumínio e vidros temperados há mais de 10 anos em Duque de Caxias e Baixada Fluminense.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#servicos">Janelas de Alumínio</a></li>
+        <li><a href="#servicos">Box de Banheiro</a></li>
+        <li><a href="#servicos">Guardacorpos</a></li>
+        <li><a href="#servicos">Portões de Garagem</a></li>
+        <li><a href="#servicos">Vidros Temperados</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="tel:+5521990856540">(21) 99085-6540</a></li>
+        <li><a href="https://wa.me/5521990856540" target="_blank">WhatsApp</a></li>
+        <li><a href="#contato">Enviar Mensagem</a></li>
+        <li><a href="#">Duque de Caxias, RJ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Vidraçaria e Serralheria Gabriel Jesus — Todos os direitos reservados.</span>
+    <span>Duque de Caxias, Rio de Janeiro</span>
+  </div>
+</footer>
+
+<script>
+function enviarWpp() {
+  const nome = document.getElementById('f-nome').value.trim();
+  const tel  = document.getElementById('f-tel').value.trim();
+  const serv = document.getElementById('f-serv').value;
+  const msg  = document.getElementById('f-msg').value.trim();
+  if (!nome) { alert('Por favor, informe seu nome.'); return; }
+  if (!tel)  { alert('Por favor, informe seu telefone.'); return; }
+  const texto = `Olá! Gostaria de solicitar um orçamento.\n\nNome: ${nome}\nTelefone: ${tel}\nServiço: ${serv || 'Não informado'}\n${msg ? 'Mensagem: ' + msg : ''}`;
+  window.open('https://wa.me/5521990856540?text=' + encodeURIComponent(texto), '_blank');
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
